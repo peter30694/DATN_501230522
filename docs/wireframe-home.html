@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wireframe - Trang chủ</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --ink: #1a1f2b;
+      --muted: #8a94a6;
+      --line: #e3e7ee;
+      --card: #ffffff;
+      --accent: #dbe2f1;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--ink);
+      background: var(--bg);
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 16px; }
+    /* Header */
+    .header { background: var(--card); border-bottom: 1px solid var(--line); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px; }
+    .brand { width: 160px; height: 36px; background: var(--accent); border: 2px dashed var(--muted); display: grid; place-items: center; color: var(--muted); font-weight: 600; }
+    .nav { display: flex; gap: 12px; }
+    .pill { height: 32px; min-width: 88px; padding: 0 12px; background: var(--bg); border: 2px dashed var(--line); color: var(--muted); display: grid; place-items: center; border-radius: 999px; font-size: 14px; }
+    .actions { display: flex; gap: 8px; }
+    .square { width: 36px; height: 36px; background: var(--bg); border: 2px dashed var(--line); border-radius: 8px; }
+    /* Hero */
+    .hero { padding: 24px 16px; }
+    .hero-grid { display: grid; gap: 16px; grid-template-columns: 2fr 1fr; }
+    .hero-main { height: 240px; background: var(--card); border: 2px dashed var(--line); display: grid; place-items: center; color: var(--muted); }
+    .hero-side { display: grid; gap: 16px; }
+    .hero-side .tile { height: 112px; background: var(--card); border: 2px dashed var(--line); display: grid; place-items: center; color: var(--muted); }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+    /* Section header */
+    .section { padding: 8px 16px 24px; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin: 8px 0 16px; }
+    .title { width: 220px; height: 24px; background: var(--accent); border: 2px dashed var(--muted); display: grid; place-items: center; color: var(--muted); font-weight: 600; }
+    .filters { display: flex; gap: 8px; }
+    .chip { height: 28px; min-width: 80px; padding: 0 10px; background: var(--card); border: 2px dashed var(--line); color: var(--muted); display: grid; place-items: center; border-radius: 999px; font-size: 13px; }
+    /* Product grid */
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(4, 1fr); }
+    @media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 760px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 2px dashed var(--line); border-radius: 8px; padding: 12px; display: grid; gap: 10px; }
+    .img { height: 120px; background: var(--bg); border: 2px dashed var(--line); border-radius: 6px; }
+    .line { height: 12px; background: var(--accent); border: 2px dashed var(--muted); }
+    .btn { height: 36px; background: var(--bg); border: 2px dashed var(--line); border-radius: 6px; display: grid; place-items: center; color: var(--muted); font-size: 14px; }
+    /* Category strip */
+    .strip { display: grid; gap: 12px; grid-template-columns: repeat(6, 1fr); }
+    @media (max-width: 900px) { .strip { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 520px) { .strip { grid-template-columns: repeat(2, 1fr); } }
+    .cat { height: 72px; background: var(--card); border: 2px dashed var(--line); border-radius: 8px; display: grid; place-items: center; color: var(--muted); font-weight: 600; }
+    /* Footer */
+    .footer { background: var(--card); border-top: 1px solid var(--line); margin-top: 32px; }
+    .footer-inner { display: grid; gap: 16px; grid-template-columns: 2fr 1fr 1fr 1fr; padding: 24px 16px; }
+    @media (max-width: 900px) { .footer-inner { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .footer-inner { grid-template-columns: 1fr; } }
+    .block { height: 120px; background: var(--bg); border: 2px dashed var(--line); color: var(--muted); display: grid; place-items: center; border-radius: 8px; }
+  </style>
+  <meta name="robots" content="noindex, nofollow" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">LOGO</div>
+      <nav class="nav">
+        <div class="pill">Trang chủ</div>
+        <div class="pill">Sản phẩm</div>
+        <div class="pill">Dịch vụ</div>
+        <div class="pill">Tin tức</div>
+        <div class="pill">Liên hệ</div>
+      </nav>
+      <div class="actions">
+        <div class="square" title="Tìm kiếm"></div>
+        <div class="square" title="Yêu thích"></div>
+        <div class="square" title="Giỏ hàng"></div>
+        <div class="square" title="Tài khoản"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-main">Hero banner (CTA)</div>
+        <div class="hero-side">
+          <div class="tile">Promo / Banner 1</div>
+          <div class="tile">Promo / Banner 2</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="title">Sản phẩm nổi bật</div>
+          <div class="filters">
+            <div class="chip">Lọc</div>
+            <div class="chip">Giá</div>
+            <div class="chip">Mới nhất</div>
+          </div>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="img"></div>
+            <div class="line" style="width:70%"></div>
+            <div class="line" style="width:40%"></div>
+            <div class="btn">Thêm vào giỏ</div>
+          </article>
+          <article class="card">
+            <div class="img"></div>
+            <div class="line" style="width:60%"></div>
+            <div class="line" style="width:35%"></div>
+            <div class="btn">Thêm vào giỏ</div>
+          </article>
+          <article class="card">
+            <div class="img"></div>
+            <div class="line" style="width:75%"></div>
+            <div class="line" style="width:45%"></div>
+            <div class="btn">Thêm vào giỏ</div>
+          </article>
+          <article class="card">
+            <div class="img"></div>
+            <div class="line" style="width:55%"></div>
+            <div class="line" style="width:30%"></div>
+            <div class="btn">Thêm vào giỏ</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="title">Danh mục</div>
+          <div class="filters"></div>
+        </div>
+        <div class="strip">
+          <div class="cat">Switch</div>
+          <div class="cat">Breaker</div>
+          <div class="cat">Lighting</div>
+          <div class="cat">Cable</div>
+          <div class="cat">Tools</div>
+          <div class="cat">Other</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="title">Tin tức</div>
+          <div class="filters"></div>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="img"></div>
+            <div class="line" style="width:80%"></div>
+            <div class="line" style="width:50%"></div>
+            <div class="btn">Xem chi tiết</div>
+          </article>
+          <article class="card">
+            <div class="img"></div>
+            <div class="line" style="width:70%"></div>
+            <div class="line" style="width:40%"></div>
+            <div class="btn">Xem chi tiết</div>
+          </article>
+          <article class="card">
+            <div class="img"></div>
+            <div class="line" style="width:65%"></div>
+            <div class="line" style="width:35%"></div>
+            <div class="btn">Xem chi tiết</div>
+          </article>
+          <article class="card">
+            <div class="img"></div>
+            <div class="line" style="width:60%"></div>
+            <div class="line" style="width:30%"></div>
+            <div class="btn">Xem chi tiết</div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="block">Thông tin công ty</div>
+      <div class="block">Liên hệ</div>
+      <div class="block">Chính sách</div>
+      <div class="block">Bản quyền</div>
+    </div>
+  </footer>
+</body>
+</html>
+
+

@@ -1,0 +1,255 @@
+<%- include('../includes/head.ejs') %>
+<body class="bg-gray-50 font-roboto min-h-screen">
+  <%- include('../includes/navigation.ejs', { 
+    user, 
+    isAdmin, 
+    isAuthenticated, 
+    cartCount,
+    favorites: typeof favorites !== 'undefined' ? favorites : []
+  }) %>
+  
+  <!-- Header -->
+  <%- include('../partials/section-header.ejs', {
+    icon: 'ri-information-line',
+    title: 'Giới thiệu về Cable Talks',
+    description: 'Hành trình xây dựng cộng đồng điện lực hiện đại, tận tâm và truyền cảm hứng tại Việt Nam.'
+  }) %>
+
+  <main class="container mx-auto px-4 py-8">
+
+    <!-- Mission Section -->
+    <section class="mb-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div>
+          <img src="/images/about-1.jpeg" alt="Pet Shop" class="rounded-lg shadow-lg w-full">
+        </div>
+        <div>
+          <h2 class="text-3xl font-bold text-gray-800 mb-6">Sứ mệnh của chúng tôi</h2>
+          <p class="text-lg text-gray-700 mb-6">
+            Cable Talks ra đời với khát vọng lan tỏa kiến thức, sự chuyên nghiệp và hiểu biết đúng đắn về hệ thống điện đến mọi dự án Việt. Chúng tôi không chỉ là nơi bán sản phẩm, mà còn là đối tác đồng hành, tư vấn và hỗ trợ khách hàng trên hành trình xây dựng hệ thống điện an toàn, hiệu quả.
+          </p>
+          <ul class="space-y-3 text-gray-700">
+            <li class="flex items-start">
+              <i class="ri-check-line text-green-500 text-xl mr-3 mt-1"></i>
+              <span>Đem đến sản phẩm, dịch vụ chất lượng quốc tế</span>
+            </li>
+            <li class="flex items-start">
+              <i class="ri-check-line text-green-500 text-xl mr-3 mt-1"></i>
+              <span>Chia sẻ kiến thức, kinh nghiệm thiết kế hệ thống điện hiện đại</span>
+            </li>
+            <li class="flex items-start">
+              <i class="ri-check-line text-green-500 text-xl mr-3 mt-1"></i>
+              <span>Kết nối cộng đồng điện lực trên toàn quốc</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Values Section -->
+    <section class="mb-16">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-800 mb-4">Giá trị cốt lõi</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">
+          Những nguyên tắc định hướng cho mọi hoạt động của chúng tôi
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+          <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="ri-shield-check-line text-2xl text-blue-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Chất lượng</h3>
+          <p class="text-gray-600">
+            Sản phẩm, dịch vụ được chọn lọc kỹ lưỡng, an toàn cho hệ thống điện
+          </p>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+          <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="ri-heart-line text-2xl text-green-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Tận tâm</h3>
+          <p class="text-gray-600">
+            Đội ngũ tư vấn, chăm sóc khách hàng chuyên nghiệp, thân thiện
+          </p>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+          <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="ri-lightbulb-line text-2xl text-yellow-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Đổi mới</h3>
+          <p class="text-gray-600">
+            Luôn cập nhật xu hướng, công nghệ mới trong lĩnh vực điện lực
+          </p>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+          <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="ri-team-line text-2xl text-purple-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Cộng đồng</h3>
+          <p class="text-gray-600">
+            Tạo dựng môi trường kết nối, sẻ chia giữa những người làm điện
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Development Timeline -->
+    <section class="mb-16">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-800 mb-4">Hành trình phát triển</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">
+          Những cột mốc quan trọng trong quá trình phát triển của Cable Talks
+        </p>
+      </div>
+      
+      <div class="max-w-4xl mx-auto">
+        <div class="space-y-8">
+          <div class="flex items-start">
+            <div class="flex-shrink-0 w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-6">
+              2018
+            </div>
+            <div class="flex-1">
+              <h3 class="text-xl font-bold text-gray-800 mb-2">Thành lập</h3>
+              <p class="text-gray-700">
+                Cable Talks thành lập cửa hàng đầu tiên tại Hà Nội, mang đến trải nghiệm mua sắm cáp điện hiện đại.
+              </p>
+            </div>
+          </div>
+          
+          <div class="flex items-start">
+            <div class="flex-shrink-0 w-12 h-12 bg-green-600 rounded-full flex items-center justify-center text-white font-bold mr-6">
+              2020
+            </div>
+            <div class="flex-1">
+              <h3 class="text-xl font-bold text-gray-800 mb-2">Mở rộng dịch vụ</h3>
+              <p class="text-gray-700">
+                Mở rộng hệ thống, phát triển dịch vụ tư vấn kỹ thuật, thiết kế hệ thống điện, tổ chức các sự kiện cộng đồng.
+              </p>
+            </div>
+          </div>
+          
+          <div class="flex items-start">
+            <div class="flex-shrink-0 w-12 h-12 bg-yellow-600 rounded-full flex items-center justify-center text-white font-bold mr-6">
+              2022
+            </div>
+            <div class="flex-1">
+              <h3 class="text-xl font-bold text-gray-800 mb-2">Ra mắt website</h3>
+              <p class="text-gray-700">
+                Ra mắt website thương mại điện tử, phục vụ khách hàng toàn quốc, phát triển hệ sinh thái sản phẩm - dịch vụ đa dạng.
+              </p>
+            </div>
+          </div>
+          
+          <div class="flex items-start">
+            <div class="flex-shrink-0 w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold mr-6">
+              2024
+            </div>
+            <div class="flex-1">
+              <h3 class="text-xl font-bold text-gray-800 mb-2">Thành công</h3>
+              <p class="text-gray-700">
+                Đạt mốc 100.000 khách hàng, trở thành thương hiệu uy tín hàng đầu trong lĩnh vực cáp điện tại Việt Nam.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team & Commitment -->
+    <section class="mb-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl font-bold text-gray-800 mb-6">Đội ngũ & Cam kết</h2>
+          <div class="space-y-4">
+            <div class="flex items-start">
+              <i class="ri-user-star-line text-blue-600 text-xl mr-3 mt-1"></i>
+              <span class="text-gray-700">Đội ngũ nhân viên thân thiện, giàu kinh nghiệm, chuyên môn cao</span>
+            </div>
+            <div class="flex items-start">
+              <i class="ri-customer-service-line text-green-600 text-xl mr-3 mt-1"></i>
+              <span class="text-gray-700">Cam kết tư vấn trung thực, hỗ trợ khách hàng tận tâm 24/7</span>
+            </div>
+            <div class="flex items-start">
+              <i class="ri-shield-check-line text-yellow-600 text-xl mr-3 mt-1"></i>
+              <span class="text-gray-700">Chính sách bảo hành, đổi trả minh bạch, rõ ràng</span>
+            </div>
+            <div class="flex items-start">
+              <i class="ri-feedback-line text-purple-600 text-xl mr-3 mt-1"></i>
+              <span class="text-gray-700">Luôn lắng nghe, tiếp thu ý kiến khách hàng để hoàn thiện dịch vụ</span>
+            </div>
+          </div>
+        </div>
+        <div>
+                          <img src="/images/staff-1.jpg" alt="Đội ngũ Cable Talks" class="rounded-lg shadow-lg w-full">
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="mb-16">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-800 mb-4">Vì sao chọn Cable Talks?</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">
+          Những lý do khiến khách hàng tin tưởng và lựa chọn chúng tôi
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+          <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="ri-customer-service-2-line text-2xl text-blue-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Hỗ trợ tận tâm</h3>
+          <p class="text-gray-600">
+                            Tư vấn miễn phí, hỗ trợ chọn sản phẩm, giải đáp mọi thắc mắc về vật tư điện
+          </p>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+          <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="ri-truck-line text-2xl text-green-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Giao hàng nhanh</h3>
+          <p class="text-gray-600">
+            Giao hàng toàn quốc, đảm bảo an toàn, đúng hẹn, nhiều ưu đãi vận chuyển
+          </p>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+          <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="ri-shield-user-line text-2xl text-purple-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">An tâm mua sắm</h3>
+          <p class="text-gray-600">
+            Chính sách bảo mật, bảo hành, đổi trả rõ ràng, đặt khách hàng làm trung tâm
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="py-16 bg-gray-800 text-white">
+      <div class="container mx-auto px-4 text-center">
+        <h2 class="text-2xl md:text-3xl font-bold mb-3">Sẵn sàng trải nghiệm?</h2>
+        <p class="text-base md:text-lg mb-6 text-white/90">Hãy để chúng tôi đồng hành cùng bạn trên hành trình xây dựng hệ thống điện an toàn và hiệu quả</p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <a href="/products" class="bg-white text-gray-800 px-6 py-3 rounded-md font-medium hover:bg-gray-50 transition inline-flex items-center gap-2">
+            <i class="ri-shopping-bag-line text-base"></i>
+            <span>Khám phá sản phẩm</span>
+          </a>
+          <a href="/services" class="border border-white text-white px-6 py-3 rounded-md font-medium hover:bg-white hover:text-gray-800 transition inline-flex items-center gap-2">
+            <i class="ri-service-line text-base"></i>
+            <span>Xem dịch vụ</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <%- include('../includes/end.ejs') %>
+</body> 

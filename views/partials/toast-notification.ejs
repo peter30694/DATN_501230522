@@ -1,0 +1,50 @@
+<!-- Toast Notification Component - Simple Technical Style -->
+<div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2">
+  <!-- Toast items will be dynamically inserted here -->
+</div>
+
+<script>
+function showToast(message, type = 'info', duration = 4000) {
+  const container = document.getElementById('toast-container');
+  
+  // Create toast element
+  const toast = document.createElement('div');
+  toast.className = `flex items-center gap-2 p-3 rounded-md border-l-3 transform translate-x-full transition-transform duration-150 font-roboto text-sm ${
+    type === 'success' ? 'bg-green-50 border-green-500 text-green-800' :
+    type === 'error' ? 'bg-red-50 border-red-500 text-red-800' :
+    type === 'warning' ? 'bg-orange-50 border-orange-500 text-orange-800' :
+    'bg-gray-50 border-gray-500 text-gray-800'
+  }`;
+  
+  // Icon based on type
+  const icon = type === 'success' ? 'ri-check-circle-fill' :
+               type === 'error' ? 'ri-error-warning-fill' :
+               type === 'warning' ? 'ri-alert-fill' :
+               'ri-information-fill';
+  
+  toast.innerHTML = `
+    <i class="${icon} text-base"></i>
+    <span class="flex-1">${message}</span>
+    <button onclick="this.parentElement.remove()" class="text-current hover:opacity-70 transition-opacity">
+      <i class="ri-close-line text-base"></i>
+    </button>
+  `;
+  
+  container.appendChild(toast);
+  
+  // Animate in
+  setTimeout(() => {
+    toast.classList.remove('translate-x-full');
+  }, 50);
+  
+  // Auto remove
+  setTimeout(() => {
+    toast.classList.add('translate-x-full');
+    setTimeout(() => {
+      if (toast.parentElement) {
+        toast.remove();
+      }
+    }, 150);
+  }, duration);
+}
+</script> 

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title><%= typeof pageTitle !== 'undefined' ? pageTitle : 'Cable Talks - Cửa hàng cáp điện' %></title>
+    <meta name="description" content="Cable Talks - Cửa hàng cáp điện, sản phẩm, dịch vụ và tin tức mới nhất về cáp điện tại Việt Nam.">
+    <link rel="icon" type="image/png" href="/images/favicon.png">
+    
+    <!-- Tailwind CSS - Built locally -->
+    <link rel="stylesheet" href="/css/output.css">
+    
+    <!-- Remix Icon -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Flash Messages Data -->
+    <script>
+        window.flashMessages = {
+            success: <%= JSON.stringify(successMessage || []) %>,
+            error: <%= JSON.stringify(errorMessage || []) %>,
+            warning: <%= JSON.stringify(warningMessage || []) %>,
+            info: <%= JSON.stringify(infoMessage || []) %>
+        };
+    </script>
+    
+    <!-- Form Utils -->
+    <script src="/js/form-utils.js"></script>
+</head>

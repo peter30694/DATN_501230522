@@ -1,0 +1,292 @@
+<%- include('../includes/head.ejs') %>
+<style>
+  /* Font rendering optimization */
+  h1, h2, h3, h4, h5, h6 {
+    font-smooth: antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  
+  /* Ensure proper text display */
+  .text-gray-800 {
+    color: #1f2937 !important;
+  }
+  
+  .text-green-600 {
+    color: #059669 !important;
+  }
+</style>
+<body class="bg-gray-50 font-roboto flex flex-col min-h-screen">
+  <%- include('../includes/navigation.ejs') %>
+  
+  <!-- Header -->
+  <%- include('../partials/section-header.ejs', {
+    icon: 'ri-service-line',
+    title: service.title,
+    description: (service.description || '')
+  }) %>
+
+  <main class="container mx-auto px-4 py-12">
+    <!-- Enhanced Breadcrumb -->
+    <nav class="mb-8">
+      <div class="bg-white rounded-md shadow-sm p-4 border border-gray-200">
+        <ol class="flex items-center space-x-3 text-sm">
+          <li>
+            <a href="/" class="group flex items-center space-x-2 text-gray-600 hover:text-blue-600 transition-colors">
+              <i class="ri-home-line text-lg group-hover:scale-110 transition-transform"></i>
+              <span>Trang chủ</span>
+            </a>
+          </li>
+          <li><i class="ri-arrow-right-s-line text-gray-400"></i></li>
+          <li>
+            <a href="/services" class="group flex items-center space-x-2 text-gray-600 hover:text-blue-600 transition-colors">
+              <i class="ri-service-line text-lg group-hover:scale-110 transition-transform"></i>
+              <span>Dịch vụ</span>
+            </a>
+          </li>
+          <li><i class="ri-arrow-right-s-line text-gray-400"></i></li>
+          <li class="flex items-center space-x-2 text-gray-900 font-semibold">
+            <i class="ri-price-tag-3-line text-blue-600"></i>
+            <span class="line-clamp-1"><%= service.title %></span>
+          </li>
+        </ol>
+      </div>
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+      <!-- Main Content -->
+      <div class="lg:col-span-2">
+        <!-- Enhanced Service Header -->
+        <div class="bg-white rounded-lg shadow-sm overflow-hidden mb-6 border border-gray-200">
+          <div class="relative h-72 md:h-80 overflow-hidden">
+            <img src="<%= service.imageUrl || '/images/services/default-service.jpg' %>" alt="<%= service.title %>" 
+                 class="w-full h-full object-cover">
+            
+            <!-- Enhanced Category Badge -->
+            <div class="absolute top-4 left-4">
+              <span class="bg-white text-gray-700 px-3 py-1 rounded-md text-sm font-medium shadow-sm border border-gray-200 flex items-center space-x-2">
+                <i class="ri-price-tag-3-line"></i>
+                <span><%= service.category %></span>
+              </span>
+            </div>
+            
+            <!-- Enhanced Rating Badge -->
+            <% if (service.rating && service.rating > 0) { %>
+              <div class="absolute top-4 right-4">
+                <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-md text-sm font-medium flex items-center shadow-sm border border-gray-200">
+                  <i class="ri-star-fill mr-2 text-yellow-500"></i>
+                  <span><%= service.rating.toFixed(1) %></span>
+                </span>
+              </div>
+            <% } %>
+            
+            <!-- Overlay Gradient -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
+          </div>
+          
+          <div class="p-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between mb-6 gap-4">
+              <div class="flex-1">
+                <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 mb-3 leading-tight tracking-tight">
+                  <%= service.title %>
+                </h1>
+                <p class="text-gray-600 text-base md:text-lg leading-relaxed"><%= service.description %></p>
+              </div>
+              <div class="text-2xl md:text-3xl font-bold text-gray-900">
+                <% if (service.price && service.price > 0) { %>
+                  <%= new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(service.price) %>
+                <% } else { %>
+                  Liên hệ
+                <% } %>
+              </div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+              <div class="text-center p-4 bg-gray-50 rounded-lg border border-gray-200">
+                <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <i class="ri-ruler-line text-lg text-gray-600"></i>
+                </div>
+                <div class="text-sm text-gray-600 mb-2">Đơn vị</div>
+                <div class="text-xl font-bold text-gray-800"><%= service.unit || 'Lần' %></div>
+              </div>
+              <div class="text-center p-4 bg-gray-50 rounded-lg border border-gray-200">
+                <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <i class="ri-user-line text-lg text-gray-600"></i>
+                </div>
+                <div class="text-sm text-gray-600 mb-2">Lượt đặt</div>
+                <div class="text-xl font-bold text-gray-800"><%= service.bookings || 0 %></div>
+              </div>
+              <div class="text-center p-4 bg-gray-50 rounded-lg border border-gray-200">
+                <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <i class="ri-star-line text-lg text-gray-600"></i>
+                </div>
+                <div class="text-sm text-gray-600 mb-2">Đánh giá</div>
+                <div class="text-xl font-bold text-gray-800"><%= service.rating.toFixed(1) %></div>
+              </div>
+              <div class="text-center p-4 bg-gray-50 rounded-lg border border-gray-200">
+                <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <i class="ri-shield-check-line text-lg text-gray-600"></i>
+                </div>
+                <div class="text-sm text-gray-600 mb-2">Bảo hành</div>
+                <div class="text-base font-bold text-gray-800">
+                  <%= service.warranty || '12 tháng' %>
+                </div>
+              </div>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-4">
+              <a href="/services/book/<%= service._id %>" 
+                 class="flex-1 px-6 py-3 bg-gray-800 hover:bg-gray-900 text-white rounded-md font-medium text-center transition-colors flex items-center justify-center space-x-2">
+                <i class="ri-calendar-check-line text-base"></i>
+                <span>Đặt lịch ngay</span>
+              </a>
+              <a href="/contact" 
+                 class="px-6 py-3 border border-gray-300 text-gray-700 hover:bg-gray-50 rounded-md font-medium transition-colors flex items-center justify-center space-x-2">
+                <i class="ri-customer-service-line text-base"></i>
+                <span>Tư vấn</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Enhanced Service Description -->
+        <div class="bg-white rounded-lg shadow-sm p-6 mb-6 border border-gray-200">
+          <h2 class="text-xl font-bold text-gray-800 mb-3">Mô tả chi tiết</h2>
+          <div class="prose max-w-none">
+            <div class="bg-gray-50 rounded-md p-4 border border-gray-200">
+              <p class="text-gray-700 leading-relaxed"><%= service.fullDescription %></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Enhanced Related Services -->
+        <% if (relatedServices && relatedServices.length > 0) { %>
+          <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">Dịch vụ liên quan</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <% relatedServices.forEach(relatedService => { %>
+                <div class="bg-white rounded-lg border border-gray-200 p-4 shadow-sm hover:shadow-md transition-transform duration-300 hover:-translate-y-1">
+                  <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-bold text-gray-800">
+                      <a href="/services/<%= relatedService._id %>" class="hover:text-gray-600 transition-colors">
+                        <%= relatedService.name %>
+                      </a>
+                    </h3>
+                    <span class="text-green-600 font-semibold text-sm">
+                      <%= new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(relatedService.price) %>
+                    </span>
+                  </div>
+                  <p class="text-gray-600 text-sm mb-4 line-clamp-2 leading-relaxed">
+                    <%= relatedService.description %>
+                  </p>
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs text-gray-600 bg-gray-100 px-2 py-1 rounded-full">
+                      <i class="ri-ruler-line mr-1 text-gray-500"></i>
+                      <%= relatedService.unit || 'Lần' %>
+                    </span>
+                    <a href="/services/<%= relatedService._id %>" 
+                       class="text-gray-700 hover:text-gray-900 text-sm font-medium flex items-center space-x-1">
+                      <span>Xem chi tiết</span>
+                      <i class="ri-arrow-right-line"></i>
+                    </a>
+                  </div>
+                </div>
+              <% }) %>
+            </div>
+          </div>
+        <% } %>
+      </div>
+
+      <!-- Enhanced Sidebar -->
+      <div class="lg:col-span-1">
+        <!-- Enhanced Booking Card -->
+        <div class="bg-white rounded-lg shadow-sm p-5 mb-6 border border-gray-200">
+          <h3 class="text-lg font-bold text-gray-800 mb-3">Đặt lịch dịch vụ</h3>
+          
+          <div class="space-y-4 mb-6">
+            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-200">
+              <span class="text-gray-600 font-medium">Giá dịch vụ:</span>
+              <span class="text-lg font-bold text-green-600">
+                <% if (service.price && service.price > 0) { %>
+                  <%= new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(service.price) %>
+                <% } else { %>
+                  Liên hệ
+                <% } %>
+              </span>
+            </div>
+            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-200">
+              <span class="text-gray-600 font-medium">Thời gian:</span>
+              <span class="font-bold text-gray-800"><%= service.duration %> phút</span>
+            </div>
+            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-200">
+              <span class="text-gray-600 font-medium">Danh mục:</span>
+              <span class="font-bold text-gray-800"><%= service.category %></span>
+            </div>
+          </div>
+          
+          <a href="/services/book/<%= service._id %>" 
+             class="w-full bg-gray-800 hover:bg-gray-900 text-white py-3 rounded-md font-medium text-center transition-colors block flex items-center justify-center space-x-2">
+            <i class="ri-calendar-check-line text-base"></i>
+            <span>Đặt lịch ngay</span>
+          </a>
+          
+          <div class="mt-4 text-center">
+            <a href="tel:+84123456789" class="text-gray-700 hover:text-gray-900 font-medium inline-flex items-center justify-center space-x-2 text-sm">
+              <i class="ri-phone-line text-base"></i>
+              <span>Gọi tư vấn: 0123 456 789</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Enhanced Service Features -->
+        <div class="bg-white rounded-lg shadow-sm p-5 border border-gray-200">
+          <h3 class="text-lg font-bold text-gray-800 mb-3">Tại sao chọn chúng tôi?</h3>
+          <div class="space-y-4">
+            <div class="flex items-start space-x-3 p-3 bg-gray-50 rounded-lg border border-gray-200">
+              <div class="w-7 h-7 bg-gray-100 rounded-full flex items-center justify-center flex-shrink-0">
+                <i class="ri-check-line text-gray-600 text-base"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-gray-800 mb-1">Đội ngũ chuyên nghiệp</h4>
+                <p class="text-gray-600 leading-relaxed text-sm">Bác sĩ thú y giàu kinh nghiệm với chứng chỉ quốc tế</p>
+              </div>
+            </div>
+            <div class="flex items-start space-x-3 p-3 bg-gray-50 rounded-lg border border-gray-200">
+              <div class="w-7 h-7 bg-gray-100 rounded-full flex items-center justify-center flex-shrink-0">
+                <i class="ri-check-line text-gray-600 text-base"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-gray-800 mb-1">Thiết bị hiện đại</h4>
+                <p class="text-gray-600 leading-relaxed text-sm">Máy móc tiên tiến, an toàn và được bảo trì thường xuyên</p>
+              </div>
+            </div>
+            <div class="flex items-start space-x-3 p-3 bg-gray-50 rounded-lg border border-gray-200">
+              <div class="w-7 h-7 bg-gray-100 rounded-full flex items-center justify-center flex-shrink-0">
+                <i class="ri-check-line text-gray-600 text-base"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-gray-800 mb-1">Dịch vụ tận tâm</h4>
+                <p class="text-gray-600 leading-relaxed text-sm">Chăm sóc hệ thống điện như tài sản quý giá với sự chuyên nghiệp</p>
+              </div>
+            </div>
+            <div class="flex items-start space-x-3 p-3 bg-gray-50 rounded-lg border border-gray-200">
+              <div class="w-7 h-7 bg-gray-100 rounded-full flex items-center justify-center flex-shrink-0">
+                <i class="ri-check-line text-gray-600 text-base"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-gray-800 mb-1">Giá cả hợp lý</h4>
+                <p class="text-gray-600 leading-relaxed text-sm">Cam kết giá tốt nhất thị trường với chất lượng cao nhất</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <%- include('../includes/end.ejs') %>
+</body>
+</html>
+</body>
+</html>

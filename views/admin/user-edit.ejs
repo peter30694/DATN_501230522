@@ -1,0 +1,599 @@
+<%- include('../includes/head.ejs') %>
+
+    <body class="bg-gray-50 min-h-screen">
+        <%- include('../includes/navigation-admin.ejs') %>
+
+            <main class="ml-64 min-h-screen bg-gray-50 py-8 px-4 pb-24">
+                <div class="max-w-6xl mx-auto">
+                    <!-- Header Section -->
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-6 mb-8">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
+                                    <i class="ri-user-settings-line text-gray-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h1 class="text-2xl md:text-3xl font-bold text-gray-800">Chỉnh sửa tài khoản</h1>
+                                    <p class="text-gray-600 mt-1">Cập nhật thông tin người dùng</p>
+                                </div>
+                            </div>
+                            <a href="/admin/accounts"
+                                class="inline-flex items-center gap-2 bg-gray-100 text-gray-700 px-4 py-3 rounded-xl font-medium hover:bg-gray-200 transition-all duration-200 hover:shadow-md">
+                                <i class="ri-arrow-left-line"></i>
+                                <span class="hidden sm:inline">Quay lại</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Main Form Section -->
+                        <div class="lg:col-span-2">
+                            <div class="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-100">
+                                <!-- Form Header -->
+                                <div class="px-6 py-4 border-b border-gray-200 bg-white">
+                                    <h2 class="text-gray-800 font-semibold text-lg">Thông tin cơ bản</h2>
+                                    <p class="text-gray-500 text-sm mt-1">Cập nhật thông tin cá nhân và quyền hạn</p>
+                                </div>
+
+                                <div class="p-6">
+                                    <% if (error) { %>
+                                        <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl">
+                                            <div class="flex items-center gap-2">
+                                                <i class="ri-error-warning-line text-red-500"></i>
+                                                <span class="text-red-700 font-medium">
+                                                    <%= error %>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <% } %>
+
+                                            <% if (success) { %>
+                                                <div class="mb-6 p-4 bg-green-50 border border-green-200 rounded-xl">
+                                                    <div class="flex items-center gap-2">
+                                                        <i class="ri-check-line text-green-500"></i>
+                                                        <span class="text-green-700 font-medium">
+                                                            <%= success %>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <% } %>
+
+                                                    <form action="/admin/accounts/<%= user._id %>/edit" method="POST"
+                                                        class="space-y-6">
+                                                        <!-- Basic Information -->
+                                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                                            <div class="space-y-2">
+                                                                <label for="name" class="block text-sm font-semibold text-gray-700">
+                                                                    <i class="ri-user-line mr-2 text-gray-400"></i>
+                                                                    Họ và tên
+                                                                </label>
+                                                                <input type="text" name="name" value="<%= user.name %>"
+                                                                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent transition-all duration-200 bg-white"
+                                                                    placeholder="Nhập họ và tên..." required>
+                                                            </div>
+
+                                                            <div class="space-y-2">
+                                                                <label for="email" class="block text-sm font-semibold text-gray-700">
+                                                                    <i class="ri-mail-line mr-2 text-gray-400"></i>
+                                                                    Email
+                                                                </label>
+                                                                <input type="email" name="email"
+                                                                    value="<%= user.email %>"
+                                                                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent transition-all duration-200 bg-white"
+                                                                    placeholder="example@email.com" required>
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- Role and Status -->
+                                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                                            <div class="space-y-2">
+                                                                <label for="role" class="block text-sm font-semibold text-gray-700">
+                                                                    <i class="ri-shield-user-line mr-2 text-gray-400"></i>
+                                                                    Vai trò
+                                                                </label>
+                                                                <select name="role"
+                                                                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent transition-all duration-200 bg-white">
+                                                                    <option value="user" <%=user.role==='user'
+                                                                        ? 'selected' : '' %>>👤 Người dùng</option>
+                                                                    <option value="admin" <%=user.role==='admin'
+                                                                        ? 'selected' : '' %>>👑 Quản trị viên</option>
+                                                                </select>
+                                                            </div>
+
+                                                            <div class="space-y-2">
+                                                                <label class="block text-sm font-semibold text-gray-700">
+                                                                    <i class="ri-toggle-line mr-2 text-gray-400"></i>
+                                                                    Trạng thái tài khoản
+                                                                </label>
+                                                                <div class="flex items-center gap-3">
+                                                                    <label
+                                                                        class="flex items-center gap-2 cursor-pointer">
+                                                                        <input type="radio" name="status" value="active"
+                                                                            <%=user.status !=='suspended' ? 'checked'
+                                                                            : '' %>
+                                                                        class="text-gray-600 focus:ring-gray-500"
+                                                                        >
+                                                                        <span class="text-sm">Hoạt động</span>
+                                                                    </label>
+                                                                    <label
+                                                                        class="flex items-center gap-2 cursor-pointer">
+                                                                        <input type="radio" name="status"
+                                                                            value="suspended"
+                                                                            <%=user.status==='suspended' ? 'checked'
+                                                                            : '' %>
+                                                                        class="text-gray-600 focus:ring-gray-500"
+                                                                        >
+                                                                        <span class="text-sm">Tạm khóa</span>
+                                                                    </label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- Additional Information -->
+                                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                                            <div class="space-y-2">
+                                                                <label for="phone" class="block text-sm font-semibold text-gray-700">
+                                                                    <i class="ri-phone-line mr-2 text-gray-400"></i>
+                                                                    Số điện thoại
+                                                                </label>
+                                                                <input type="tel" name="phone"
+                                                                    value="<%= user.phone || '' %>"
+                                                                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent transition-all duration-200 bg-white"
+                                                                    placeholder="0123456789">
+                                                            </div>
+
+                                                            <div class="space-y-2">
+                                                                <label for="address" class="block text-sm font-semibold text-gray-700">
+                                                                    <i class="ri-map-pin-line mr-2 text-gray-400"></i>
+                                                                    Địa chỉ
+                                                                </label>
+                                                                <input type="text" name="address"
+                                                                    value="<%= user.address || '' %>"
+                                                                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent transition-all duration-200 bg-white"
+                                                                    placeholder="Nhập địa chỉ...">
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- Action Buttons -->
+                                                        <div
+                                                            class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-gray-200">
+                                                            <div class="flex items-center gap-2 text-sm text-gray-500">
+                                                                <i class="ri-information-line"></i>
+                                                                <span>Thay đổi sẽ được cập nhật ngay lập tức</span>
+                                                            </div>
+                                                            <div class="flex items-center gap-3">
+                                                                <a href="/admin/accounts" class="px-6 py-3 rounded-lg bg-gray-100 text-gray-700 font-medium hover:bg-gray-200 transition-all duration-200">
+                                                                    <i class="ri-close-line mr-2"></i>
+                                                                    Huỷ
+                                                                </a>
+                                                                <button type="submit" class="px-6 py-3 rounded-lg bg-gray-600 text-white font-semibold hover:bg-gray-700 transition-all duration-200 flex items-center gap-2">
+                                                                    <i class="ri-save-line"></i>
+                                                                    Lưu thay đổi
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- Change Password Section -->
+                            <div class="bg-white rounded-lg shadow-sm overflow-hidden mt-8 border border-gray-100">
+                                <div class="px-6 py-4 border-b border-gray-200 bg-white">
+                                    <h2 class="text-gray-800 font-semibold text-lg">Đổi mật khẩu</h2>
+                                    <p class="text-gray-500 text-sm mt-1">Tạo mật khẩu mới cho người dùng</p>
+                                </div>
+
+                                <div class="p-6">
+                                    <form action="/admin/accounts/<%= user._id %>/change-password" method="POST"
+                                        class="space-y-6" id="changePasswordForm">
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                            <div class="space-y-2">
+                                                <label for="newPassword"
+                                                    class="block text-sm font-semibold text-gray-700">
+                                                    <i class="ri-lock-line mr-2 text-orange-500"></i>
+                                                    Mật khẩu mới
+                                                </label>
+                                                <div class="relative">
+                                                    <input type="password" name="newPassword" id="newPassword"
+                                                        class="w-full border border-gray-300 rounded-lg px-4 py-3 pr-12 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent transition-all duration-200 bg-white"
+                                                        placeholder="Nhập mật khẩu mới..." autocomplete="new-password">
+                                                    <button type="button" onclick="togglePassword('newPassword')"
+                                                        class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                                                        <i class="ri-eye-line" id="newPasswordIcon"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <div class="space-y-2">
+                                                <label for="confirmPassword"
+                                                    class="block text-sm font-semibold text-gray-700">
+                                                    <i class="ri-lock-password-line mr-2 text-red-500"></i>
+                                                    Xác nhận mật khẩu
+                                                </label>
+                                                <div class="relative">
+                                                    <input type="password" name="confirmPassword" id="confirmPassword"
+                                                        class="w-full border border-gray-300 rounded-lg px-4 py-3 pr-12 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent transition-all duration-200 bg-white"
+                                                        placeholder="Nhập lại mật khẩu..." autocomplete="new-password">
+                                                    <button type="button" onclick="togglePassword('confirmPassword')"
+                                                        class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                                                        <i class="ri-eye-line" id="confirmPasswordIcon"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center gap-2 text-sm text-gray-500">
+                                                <i class="ri-information-line"></i>
+                                                <span>Mật khẩu phải có ít nhất 6 ký tự</span>
+                                            </div>
+                                            <button type="submit" id="changePasswordBtn" class="px-6 py-3 rounded-lg bg-gray-600 text-white font-semibold hover:bg-gray-700 transition-all duration-200 flex items-center gap-2">
+                                                <i class="ri-key-line"></i>
+                                                Đổi mật khẩu
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- User Information Sidebar -->
+                        <div class="space-y-6">
+                            <!-- User Profile Card -->
+                            <div class="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-100">
+                                <div class="px-6 py-4 border-b border-gray-200 bg-white">
+                                    <h2 class="text-gray-800 font-semibold text-lg">Thông tin tài khoản</h2>
+                                </div>
+                                <div class="p-6">
+                                    <div class="text-center mb-6">
+                                        <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                            <span class="text-gray-600 text-2xl font-bold">
+                                                <%= user.name.charAt(0).toUpperCase() %>
+                                            </span>
+                                        </div>
+                                        <h3 class="text-lg font-semibold text-gray-800">
+                                            <%= user.name %>
+                                        </h3>
+                                        <p class="text-gray-600 text-sm">
+                                            <%= user.email %>
+                                        </p>
+                                    </div>
+
+                                    <div class="space-y-4">
+                                        <div class="flex items-center justify-between py-2 border-b border-gray-100">
+                                            <span class="text-sm text-gray-600">Vai trò:</span>
+                                            <span
+                                                class="text-sm font-medium text-gray-800">
+                                                <%= user.role==='admin' ? '👑 Admin' : '👤 User' %>
+                                            </span>
+                                        </div>
+                                        <div class="flex items-center justify-between py-2 border-b border-gray-100">
+                                            <span class="text-sm text-gray-600">Trạng thái:</span>
+                                            <span
+                                                class="text-sm font-medium text-gray-800">
+                                                <%= user.status==='suspended' ? '🚫 Đã khóa' : '✅ Hoạt động' %>
+                                            </span>
+                                        </div>
+                                        <div class="flex items-center justify-between py-2 border-b border-gray-100">
+                                            <span class="text-sm text-gray-600">Ngày tạo:</span>
+                                            <span class="text-sm font-medium text-gray-800">
+                                                <%= new Date(user.createdAt).toLocaleDateString('vi-VN') %>
+                                            </span>
+                                        </div>
+                                        <div class="flex items-center justify-between py-2 border-b border-gray-100">
+                                            <span class="text-sm text-gray-600">Cập nhật lần cuối:</span>
+                                            <span class="text-sm font-medium text-gray-800">
+                                                <%= new Date(user.updatedAt ||
+                                                    user.createdAt).toLocaleDateString('vi-VN') %>
+                                            </span>
+                                        </div>
+                                        <div class="flex items-center justify-between py-2">
+                                            <span class="text-sm text-gray-600">ID:</span>
+                                            <span class="text-xs font-mono text-gray-500 bg-gray-100 px-2 py-1 rounded">
+                                                <%= user._id %>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- User Statistics -->
+                            <div class="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-100">
+                                <div class="px-6 py-4 border-b border-gray-200 bg-white">
+                                    <h2 class="text-gray-800 font-semibold text-lg">Thống kê hoạt động</h2>
+                                </div>
+                                <div class="p-6">
+                                    <div class="space-y-4">
+                                        <div class="flex items-center justify-between py-2 border-b border-gray-100">
+                                            <span class="text-sm text-gray-600">Đơn hàng:</span>
+                                            <span class="text-sm font-medium text-gray-800">
+                                                <%= user.orderCount || 0 %> đơn
+                                            </span>
+                                        </div>
+                                        <div class="flex items-center justify-between py-2 border-b border-gray-100">
+                                            <span class="text-sm text-gray-600">Tổng chi tiêu:</span>
+                                            <span class="text-sm font-medium text-gray-800">
+                                                <%= (user.totalSpent || 0).toLocaleString('vi-VN') %>đ
+                                            </span>
+                                        </div>
+                                        <div class="flex items-center justify-between py-2 border-b border-gray-100">
+                                            <span class="text-sm text-gray-600">Đánh giá:</span>
+                                            <span class="text-sm font-medium text-gray-800">
+                                                <%= user.reviewCount || 0 %> đánh giá
+                                            </span>
+                                        </div>
+                                        <div class="flex items-center justify-between py-2">
+                                            <span class="text-sm text-gray-600">Yêu thích:</span>
+                                            <span class="text-sm font-medium text-gray-800">
+                                                <%= user.favoriteCount || 0 %> sản phẩm
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <script>
+                // Toggle password visibility
+                function togglePassword(inputId) {
+                    const input = document.getElementById(inputId);
+                    const icon = document.getElementById(inputId + 'Icon');
+
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                        icon.classList.remove('ri-eye-line');
+                        icon.classList.add('ri-eye-off-line');
+                    } else {
+                        input.type = 'password';
+                        icon.classList.remove('ri-eye-off-line');
+                        icon.classList.add('ri-eye-line');
+                    }
+                }
+
+                // Simple form validation for other forms (exclude password form)
+                document.querySelectorAll('form:not(#changePasswordForm)').forEach(form => {
+                    form.addEventListener('submit', function (e) {
+                        const requiredFields = form.querySelectorAll('[required]');
+                        let isValid = true;
+
+                        requiredFields.forEach(field => {
+                            if (!field.value.trim()) {
+                                isValid = false;
+                                field.classList.add('border-red-500');
+                                field.addEventListener('input', function () {
+                                    this.classList.remove('border-red-500');
+                                }, { once: true });
+                            }
+                        });
+
+                        if (!isValid) {
+                            e.preventDefault();
+                            if (typeof showToast === 'function') {
+                                showToast('Vui lòng điền đầy đủ thông tin bắt buộc', 'error');
+                            } else {
+                                alert('Vui lòng điền đầy đủ thông tin bắt buộc');
+                            }
+                        }
+                    });
+                });
+
+                // Password change form handler
+                document.getElementById('changePasswordForm').addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    console.log('Password form submitted');
+
+                    // Get form elements
+                    const newPasswordInput = document.getElementById('newPassword');
+                    const confirmPasswordInput = document.getElementById('confirmPassword');
+                    const submitBtn = document.getElementById('changePasswordBtn');
+
+                    // Get values
+                    const newPassword = newPasswordInput.value;
+                    const confirmPassword = confirmPasswordInput.value;
+
+                    console.log('Password values:', {
+                        newPasswordLength: newPassword.length,
+                        confirmPasswordLength: confirmPassword.length,
+                        newPasswordEmpty: newPassword === '',
+                        confirmPasswordEmpty: confirmPassword === ''
+                    });
+
+                    // Reset error states
+                    newPasswordInput.classList.remove('border-red-500');
+                    confirmPasswordInput.classList.remove('border-red-500');
+
+                    // Validation
+                    if (!newPassword) {
+                        console.log('New password is empty');
+                        newPasswordInput.classList.add('border-red-500');
+                        newPasswordInput.focus();
+                        if (typeof showToast === 'function') {
+                            showToast('Vui lòng nhập mật khẩu mới', 'error');
+                        } else {
+                            alert('Vui lòng nhập mật khẩu mới');
+                        }
+                        return;
+                    }
+
+                    if (newPassword.length < 6) {
+                        console.log('Password too short');
+                        newPasswordInput.classList.add('border-red-500');
+                        newPasswordInput.focus();
+                        if (typeof showToast === 'function') {
+                            showToast('Mật khẩu phải có ít nhất 6 ký tự', 'error');
+                        } else {
+                            alert('Mật khẩu phải có ít nhất 6 ký tự');
+                        }
+                        return;
+                    }
+
+                    if (!confirmPassword) {
+                        console.log('Confirm password is empty');
+                        confirmPasswordInput.classList.add('border-red-500');
+                        confirmPasswordInput.focus();
+                        if (typeof showToast === 'function') {
+                            showToast('Vui lòng nhập xác nhận mật khẩu', 'error');
+                        } else {
+                            alert('Vui lòng nhập xác nhận mật khẩu');
+                        }
+                        return;
+                    }
+
+                    if (newPassword !== confirmPassword) {
+                        console.log('Passwords do not match');
+                        confirmPasswordInput.classList.add('border-red-500');
+                        confirmPasswordInput.focus();
+                        if (typeof showToast === 'function') {
+                            showToast('Mật khẩu xác nhận không khớp', 'error');
+                        } else {
+                            alert('Mật khẩu xác nhận không khớp');
+                        }
+                        return;
+                    }
+
+                    console.log('All validations passed, submitting...');
+
+                    // Show loading
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="ri-loader-4-line animate-spin"></i> Đang xử lý...';
+
+                    // Prepare data
+                    const formData = new URLSearchParams();
+                    formData.append('newPassword', newPassword);
+                    formData.append('confirmPassword', confirmPassword);
+
+                    // Submit
+                    fetch(this.action, {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                            'X-Requested-With': 'XMLHttpRequest'
+                        }
+                    })
+                        .then(response => {
+                            console.log('Response received:', response.status);
+                            return response.json();
+                        })
+                        .then(data => {
+                            console.log('Response data:', data);
+                            if (data.success) {
+                                if (typeof showToast === 'function') {
+                                    showToast(data.message || 'Đổi mật khẩu thành công', 'success');
+                                } else {
+                                    alert(data.message || 'Đổi mật khẩu thành công');
+                                }
+                                // Reset form
+                                this.reset();
+                            } else {
+                                if (typeof showToast === 'function') {
+                                    showToast(data.message || 'Có lỗi xảy ra', 'error');
+                                } else {
+                                    alert(data.message || 'Có lỗi xảy ra');
+                                }
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                            if (typeof showToast === 'function') {
+                                showToast('Có lỗi xảy ra: ' + error.message, 'error');
+                            } else {
+                                alert('Có lỗi xảy ra: ' + error.message);
+                            }
+                        })
+                        .finally(() => {
+                            // Restore button
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = originalText;
+                        });
+                });
+
+                // Clear error styling on input
+                document.getElementById('newPassword').addEventListener('input', function () {
+                    this.classList.remove('border-red-500');
+                    console.log('New password input changed, length:', this.value.length);
+                });
+
+                document.getElementById('confirmPassword').addEventListener('input', function () {
+                    this.classList.remove('border-red-500');
+                    console.log('Confirm password input changed, length:', this.value.length);
+                });
+
+                // Quick action functions
+                function sendWelcomeEmail(userId) {
+                    if (confirm('Gửi email chào mừng cho người dùng này?')) {
+                        fetch(`/admin/accounts/${userId}/send-welcome-email`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-Requested-With': 'XMLHttpRequest'
+                            }
+                        })
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data.success) {
+                                    if (typeof showToast === 'function') {
+                                        showToast('Email đã được gửi thành công', 'success');
+                                    } else {
+                                        alert('Email đã được gửi thành công');
+                                    }
+                                } else {
+                                    if (typeof showToast === 'function') {
+                                        showToast(data.message || 'Có lỗi xảy ra', 'error');
+                                    } else {
+                                        alert(data.message || 'Có lỗi xảy ra');
+                                    }
+                                }
+                            })
+                            .catch(error => {
+                                if (typeof showToast === 'function') {
+                                    showToast('Có lỗi xảy ra khi gửi email', 'error');
+                                } else {
+                                    alert('Có lỗi xảy ra khi gửi email');
+                                }
+                            });
+                    }
+                }
+
+                function resetUserPassword(userId) {
+                    if (confirm('Reset mật khẩu cho người dùng này? Mật khẩu mới sẽ được gửi qua email.')) {
+                        fetch(`/admin/accounts/${userId}/reset-password`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-Requested-With': 'XMLHttpRequest'
+                            }
+                        })
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data.success) {
+                                    if (typeof showToast === 'function') {
+                                        showToast('Mật khẩu đã được reset và gửi qua email', 'success');
+                                    } else {
+                                        alert('Mật khẩu đã được reset và gửi qua email');
+                                    }
+                                } else {
+                                    if (typeof showToast === 'function') {
+                                        showToast(data.message || 'Có lỗi xảy ra', 'error');
+                                    } else {
+                                        alert(data.message || 'Có lỗi xảy ra');
+                                    }
+                                }
+                            })
+                            .catch(error => {
+                                if (typeof showToast === 'function') {
+                                    showToast('Có lỗi xảy ra khi reset mật khẩu', 'error');
+                                } else {
+                                    alert('Có lỗi xảy ra khi reset mật khẩu');
+                                }
+                            });
+                    }
+                }
+            </script>
+
+            <%- include('../includes/end.ejs') %>

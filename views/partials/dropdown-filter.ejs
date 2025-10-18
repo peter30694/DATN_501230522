@@ -1,0 +1,46 @@
+<div class="relative <%= typeof widthClass !== 'undefined' ? widthClass : '' %>">
+  <% const shouldAutoSubmit = (typeof autoSubmit === 'undefined' || autoSubmit); %>
+  <select
+    name="<%= name %>"
+    id="<%= name %>-filter"
+    <%= shouldAutoSubmit ? 'onchange="handleFilterChange(this)"' : '' %>
+    <%= typeof ariaLabel !== 'undefined' ? `aria-label="${ariaLabel}"` : '' %>
+    class="appearance-none w-full h-12 pr-10 pl-3 rounded-lg border border-gray-300 bg-white text-base text-gray-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200 hover:border-gray-400"
+  >
+    <% if (typeof placeholder !== 'undefined' && placeholder !== null) { %>
+      <option value=""><%= placeholder %></option>
+    <% } %>
+    <% if (Array.isArray(options)) { %>
+      <% options.forEach(function(opt) { %>
+        <option value="<%= opt.value %>" <%= ('' + (typeof value !== 'undefined' ? value : '')) === ('' + opt.value) ? 'selected' : '' %>><%= opt.label %></option>
+      <% }) %>
+    <% } %>
+  </select>
+  <div class="pointer-events-none absolute inset-y-0 right-3 flex items-center">
+    <i class="ri-arrow-down-s-line text-gray-500 text-sm"></i>
+  </div>
+</div>
+
+<% if (shouldAutoSubmit) { %>
+<script>
+  function handleFilterChange(selectElement) {
+    console.log('Filter changed:', selectElement.name, 'New value:', selectElement.value);
+    
+    // Add loading state
+    selectElement.disabled = true;
+    selectElement.style.opacity = '0.6';
+    
+    // Submit the form
+    if (selectElement.form) {
+      selectElement.form.submit();
+    } else {
+      console.error('No form found for select element');
+      // Re-enable select if no form found
+      selectElement.disabled = false;
+      selectElement.style.opacity = '1';
+    }
+  }
+</script>
+<% } %>
+
+

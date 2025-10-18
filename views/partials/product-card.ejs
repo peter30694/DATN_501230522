@@ -1,0 +1,91 @@
+<!-- Product Card Component - Simple Technical Style -->
+<div class="bg-white border border-gray-200 rounded-md overflow-hidden hover:border-gray-300 transition-colors duration-150">
+  <!-- Product Image Container -->
+  <div class="relative h-40 bg-gray-50">
+    <img src="<%= product.imageUrl %>" alt="<%= product.title %>"
+      class="w-full h-full object-cover"
+      onerror="this.src='/images/default-product.png'">
+
+    <!-- Simple Category Badge -->
+    <div class="absolute top-2 left-2">
+      <span class="bg-gray-700 text-white px-2 py-1 rounded text-xs font-medium">
+        <%= product.category %>
+      </span>
+    </div>
+
+    <!-- Simple Action Buttons -->
+    <div class="absolute bottom-2 right-2 flex gap-1">
+      <button onclick="toggleFavorite('<%= product._id %>', this)"
+        class="w-7 h-7 bg-white rounded border border-gray-200 flex items-center justify-center hover:border-gray-300 transition-colors"
+        data-product-id="<%= product._id %>"
+        data-favorited="<%= favorites && favorites.includes(product._id.toString()) ? 'true' : 'false' %>"
+        title="<%= favorites && favorites.includes(product._id.toString()) ? 'Xóa khỏi yêu thích' : 'Thêm vào yêu thích' %>">
+        <% if (favorites && favorites.includes(product._id.toString())) { %>
+          <i class="ri-heart-fill text-red-500 text-xs"></i>
+        <% } else { %>
+          <i class="ri-heart-line text-gray-400 text-xs"></i>
+        <% } %>
+      </button>
+
+      <button onclick="addToCart('<%= product._id %>')"
+        class="w-7 h-7 bg-gray-700 text-white rounded flex items-center justify-center hover:bg-gray-800 transition-colors"
+        title="Thêm vào giỏ hàng">
+        <i class="ri-add-line text-xs"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Product Content -->
+  <div class="p-3">
+    <!-- Title -->
+    <h3 class="font-semibold text-gray-900 mb-2 line-clamp-2 leading-tight text-base">
+      <a href="/products/<%= product._id %>" class="hover:text-gray-600 transition-colors">
+        <%= product.title %>
+      </a>
+    </h3>
+
+    <!-- Simple Rating -->
+    <% if (product.rating && product.rating > 0) { %>
+      <div class="flex items-center gap-1 mb-2">
+        <div class="flex text-orange-500">
+          <% for(let i=0; i < 5; i++) { %>
+            <i class="ri-star-<%= i < (product.rating || 0) ? 'fill' : 'line' %> text-xs"></i>
+          <% } %>
+        </div>
+        <span class="text-xs text-gray-500">(<%= product.reviewCount ? product.reviewCount : 0 %>)</span>
+      </div>
+    <% } %>
+
+    <!-- Stock Status -->
+    <div class="flex items-center justify-between text-xs mb-2">
+      <div class="flex items-center gap-1">
+        <i class="ri-store-line text-gray-400"></i>
+        <span class="<%= (product.stockQuantity && product.stockQuantity > 10) ? 'text-green-600' : (product.stockQuantity && product.stockQuantity > 0) ? 'text-orange-600' : 'text-red-600' %> font-medium">
+          <% if (product.stockQuantity && product.stockQuantity > 10) { %>
+            Còn hàng
+          <% } else if (product.stockQuantity && product.stockQuantity > 0) { %>
+            Sắp hết
+          <% } else { %>
+            Hết hàng
+          <% } %>
+        </span>
+      </div>
+    </div>
+    
+    <!-- Price -->
+    <div class="text-right">
+      <% if (product.discount && product.discount > 0) { %>
+        <div class="text-red-600 font-semibold text-sm">
+          <%= formatCurrency(product.price * (1 - product.discount / 100)) %>đ
+        </div>
+        <div class="text-gray-400 text-xs line-through">
+          <%= formatCurrency(product.price) %>đ
+        </div>
+      <% } else { %>
+        <div class="text-gray-800 font-semibold text-sm">
+          <%= formatCurrency(product.price) %>đ
+        </div>
+      <% } %>
+    </div>
+  </div>
+</div>

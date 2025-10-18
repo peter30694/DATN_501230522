@@ -1,0 +1,91 @@
+<!-- Shipping Information Component - Simple Technical Style -->
+<div class="bg-gray-50 border border-gray-200 rounded-md p-4">
+    <div class="flex items-center gap-2 mb-3">
+        <div class="bg-gray-600 text-white rounded-md p-2">
+            <i class="ri-truck-line text-base"></i>
+        </div>
+        <h4 class="font-medium text-secondary-800 text-base font-inter">Thông tin phí vận chuyển</h4>
+    </div>
+    
+    <!-- Current Shipping Tier -->
+    <div class="mb-3">
+        <% 
+        const currentShippingInfo = calculateShippingFee(orderValue || 0);
+        const nextTierInfo = getNextTierInfo(orderValue || 0);
+        %>
+        <div class="bg-white rounded-md p-3 border border-gray-200">
+            <div class="flex justify-between items-center mb-1">
+                <span class="text-xs text-secondary-600 font-roboto">Phí vận chuyển hiện tại:</span>
+                <span class="font-medium text-secondary-800 font-inter">
+                    <% if (currentShippingInfo.fee === 0) { %>
+                        <span class="text-green-600">Miễn phí</span>
+                    <% } else { %>
+                        <%= formatCurrency(currentShippingInfo.fee) %>đ
+                    <% } %>
+                </span>
+            </div>
+            <p class="text-xs text-secondary-500 font-roboto"><%= currentShippingInfo.description %></p>
+        </div>
+    </div>
+
+    <!-- Shipping Tiers Table -->
+    <div class="mb-3">
+        <h5 class="font-medium text-secondary-800 mb-2 font-inter text-sm">Các mức phí vận chuyển:</h5>
+        <div class="space-y-1">
+            <% 
+            const shippingTiers = [
+                { min: 0, max: 199999, fee: 50000, name: 'Cơ bản' },
+                { min: 200000, max: 499999, fee: 35000, name: 'Tiêu chuẩn' },
+                { min: 500000, max: 999999, fee: 25000, name: 'Ưu đãi' },
+                { min: 1000000, max: 1999999, fee: 15000, name: 'Cao cấp' },
+                { min: 2000000, max: Infinity, fee: 0, name: 'Miễn phí' }
+            ];
+            %>
+            <% shippingTiers.forEach(function(tier) { %>
+                <div class="flex justify-between items-center text-xs p-1.5 rounded <%= (orderValue || 0) >= tier.min && (orderValue || 0) <= tier.max ? 'bg-gray-100 border border-gray-200' : 'bg-white' %>">
+                    <div class="flex items-center gap-1.5">
+                        <% if ((orderValue || 0) >= tier.min && (orderValue || 0) <= tier.max) { %>
+                            <i class="ri-check-circle-fill text-green-600"></i>
+                        <% } %>
+                        <span class="<%= (orderValue || 0) >= tier.min && (orderValue || 0) <= tier.max ? 'font-medium text-secondary-800' : 'text-secondary-600' %> font-roboto">
+                            <%= tier.name %> (<%= formatCurrency(tier.min) %>đ - <%= tier.max === Infinity ? 'Trên' : formatCurrency(tier.max) %>đ)
+                        </span>
+                    </div>
+                    <span class="<%= (orderValue || 0) >= tier.min && (orderValue || 0) <= tier.max ? 'font-medium text-secondary-800' : 'text-secondary-600' %> font-roboto">
+                        <% if (tier.fee === 0) { %>
+                            <span class="text-green-600">Miễn phí</span>
+                        <% } else { %>
+                            <%= formatCurrency(tier.fee) %>đ
+                        <% } %>
+                    </span>
+                </div>
+            <% }); %>
+        </div>
+    </div>
+
+    <!-- Next Tier Promotion -->
+    <% if (nextTierInfo) { %>
+        <div class="bg-green-50 border border-green-200 rounded-md p-3">
+            <div class="flex items-center gap-1.5 mb-1.5">
+                <i class="ri-gift-line text-green-600"></i>
+                <h6 class="font-medium text-green-800 font-inter text-sm">Khuyến mãi vận chuyển!</h6>
+            </div>
+            <p class="text-xs text-green-700 mb-1.5 font-roboto"><%= nextTierInfo.description %></p>
+            <div class="flex justify-between text-xs">
+                <span class="text-green-600 font-roboto">Tiết kiệm:</span>
+                <span class="font-medium text-green-800 font-inter">-<%= formatCurrency(nextTierInfo.savings) %>đ</span>
+            </div>
+        </div>
+    <% } %>
+
+    <!-- Shipping Policy -->
+    <div class="mt-3 pt-2 border-t border-gray-200">
+        <h6 class="font-medium text-secondary-800 mb-1.5 font-inter text-xs">Chính sách vận chuyển:</h6>
+        <ul class="text-xs text-secondary-700 space-y-0.5 font-roboto">
+            <li>• Giao hàng toàn quốc trong 2-3 ngày làm việc</li>
+            <li>• Hỗ trợ đổi trả trong 7 ngày</li>
+            <li>• Đóng gói cẩn thận, an toàn</li>
+            <li>• Theo dõi đơn hàng trực tuyến</li>
+        </ul>
+    </div>
+</div> 

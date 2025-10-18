@@ -1,0 +1,208 @@
+{
+  "timestamp": "2025-09-27T05:17:22.774Z",
+  "summary": {
+    "totalRequests": 16983,
+    "totalRoutes": 739,
+    "avgResponseTime": 181.21
+  },
+  "performance": {
+    "fastRoutes": 739,
+    "slowRoutes": 0,
+    "mediumRoutes": 0
+  },
+  "topRoutes": [
+    {
+      "route": "/images/default-product.jpg",
+      "method": "GET",
+      "requests": 4483,
+      "avg": 61.3,
+      "p50": 50,
+      "p90": 63,
+      "p95": 70,
+      "p99": 507
+    },
+    {
+      "route": "/",
+      "method": "GET",
+      "requests": 889,
+      "avg": 169,
+      "p50": 146,
+      "p90": 256,
+      "p95": 278.6,
+      "p99": 495.2
+    },
+    {
+      "route": "/products",
+      "method": "GET",
+      "requests": 602,
+      "avg": 226.7,
+      "p50": 235,
+      "p90": 291,
+      "p95": 305.9,
+      "p99": 738
+    },
+    {
+      "route": "/admin/services",
+      "method": "GET",
+      "requests": 443,
+      "avg": 311.5,
+      "p50": 286,
+      "p90": 397.6,
+      "p95": 572.1,
+      "p99": 918.1
+    },
+    {
+      "route": "/auth/login",
+      "method": "GET",
+      "requests": 434,
+      "avg": 17.8,
+      "p50": 13,
+      "p90": 29,
+      "p95": 47,
+      "p99": 107.5
+    },
+    {
+      "route": "/admin/dashboard",
+      "method": "GET",
+      "requests": 396,
+      "avg": 653.7,
+      "p50": 635.5,
+      "p90": 928,
+      "p95": 1069,
+      "p99": 3553.7
+    },
+    {
+      "route": "/services",
+      "method": "GET",
+      "requests": 351,
+      "avg": 208.4,
+      "p50": 199,
+      "p90": 249,
+      "p95": 274,
+      "p99": 455.5
+    },
+    {
+      "route": "/admin/reviews",
+      "method": "GET",
+      "requests": 335,
+      "avg": 500,
+      "p50": 501,
+      "p90": 827,
+      "p95": 909,
+      "p99": 1027.3
+    },
+    {
+      "route": "/auth/login",
+      "method": "POST",
+      "requests": 320,
+      "avg": 437.9,
+      "p50": 550,
+      "p90": 685.2,
+      "p95": 807.7,
+      "p99": 915.5
+    },
+    {
+      "route": "/admin/products",
+      "method": "GET",
+      "requests": 315,
+      "avg": 224.2,
+      "p50": 222,
+      "p90": 292.6,
+      "p95": 313.6,
+      "p99": 422.8
+    }
+  ],
+  "slowestRoutes": [
+    {
+      "route": "/admin/accounts/create",
+      "method": "POST",
+      "requests": 14,
+      "p95": 7393.2,
+      "p99": 8605.8,
+      "max": 8909
+    },
+    {
+      "route": "/admin/newsletter/send",
+      "method": "POST",
+      "requests": 11,
+      "p95": 5893,
+      "p99": 5906.6,
+      "max": 5910
+    },
+    {
+      "route": "/auth/profile/change-password",
+      "method": "POST",
+      "requests": 22,
+      "p95": 3899.8,
+      "p99": 4184,
+      "max": 4259
+    },
+    {
+      "route": "/auth/signup",
+      "method": "POST",
+      "requests": 15,
+      "p95": 3718.5,
+      "p99": 3967.7,
+      "max": 4030
+    },
+    {
+      "route": "/admin/accounts/:idd202bb853b3640b10bc38/change-password",
+      "method": "POST",
+      "requests": 6,
+      "p95": 3710.8,
+      "p99": 3831,
+      "max": 3861
+    },
+    {
+      "route": "/contact",
+      "method": "POST",
+      "requests": 6,
+      "p95": 3527.5,
+      "p99": 3611.1,
+      "max": 3632
+    },
+    {
+      "route": "/admin/orders/:idd051c0a45f7cb0564644/resend-invoice",
+      "method": "POST",
+      "requests": 6,
+      "p95": 3477.8,
+      "p99": 3520.4,
+      "max": 3531
+    },
+    {
+      "route": "/vnpay/return",
+      "method": "GET",
+      "requests": 33,
+      "p95": 3434.4,
+      "p99": 3470.7,
+      "max": 3479
+    },
+    {
+      "route": "/auth/forgot-password",
+      "method": "POST",
+      "requests": 5,
+      "p95": 3371.2,
+      "p99": 3383,
+      "max": 3386
+    },
+    {
+      "route": "/newsletter/subscribe",
+      "method": "POST",
+      "requests": 14,
+      "p95": 3312.9,
+      "p99": 3602.6,
+      "max": 3675
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": "medium",
+      "category": "scalability",
+      "title": "Tối ưu routes có traffic cao",
+      "description": "Có 1 routes có > 1000 requests",
+      "routes": [
+        "/images/default-product.jpg"
+      ]
+    }
+  ]
+}
